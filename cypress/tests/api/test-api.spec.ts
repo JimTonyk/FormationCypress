@@ -11,7 +11,7 @@ describe('Tests sur les API', () => {
 
 
     it('Avoir le retour serveur', () => {
-        cy.request('GET', 'http://localhost:3003/')
+        cy.request('GET', 'http://localhost:3001/')
             .then((response) => {
                 expect(response.status).to.eq(200)
 
@@ -24,7 +24,7 @@ describe('Tests sur les API', () => {
 
         cy.request({
             method: 'GET',
-            url: 'http://localhost:3003/fausse-route',
+            url: 'http://localhost:3001/fausse-route',
             failOnStatusCode: false
         }).its('status').should('eq', 404)
 
