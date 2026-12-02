@@ -3,6 +3,7 @@ import "@cypress/code-coverage/support";
 import "./commands";
 import { isMobile } from "./utils";
 import 'cypress-iframe'
+import 'cypress-axe'
 
 beforeEach(() => {
   // cy.intercept middleware to remove 'if-none-match' headers from all requests
