@@ -1,0 +1,32 @@
+name: Cypress E2E Tests
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  cypress-run:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout du code
+        uses: actions/checkout@v4
+
+      - name: Installation de Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22.20.0'
+
+      - name: Installation de Yarn
+        run: npm install -g yarn@1.22.22
+
+      - name: Execution des tests Cypress
+        uses: cypress-io/github-action@v6
+        with:
+          install-command: yarn install --frozen-lockfile
+          start: yarn dev
+          wait-on: 'http://localhost:3000,http://localhost:3001'
+          wait-on-timeout: 12000
+          browser: chrome
+          record: false
