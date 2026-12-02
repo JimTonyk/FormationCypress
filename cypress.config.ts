@@ -16,7 +16,7 @@ let awsConfig = {
 
 try {
   awsConfig = require(path.join(__dirname, "./aws-exports-es5.js"));
-} catch (e) {}
+} catch (e) { }
 
 export default defineConfig({
   projectId: "7s5okt",
@@ -27,14 +27,22 @@ export default defineConfig({
     defaultPassword: process.env.SEED_DEFAULT_USER_PASSWORD,
   },
   expose: {
-    apiUrl: "http://localhost:3001",
+    apiUrl: "http://localhost:3003",
     mobileViewportWidthBreakpoint: 414,
     coverage: false,
     codeCoverage: {
-      url: "http://localhost:3001/__coverage__",
+      url: "http://localhost:3003/__coverage__",
       exclude: "cypress/**/*.*",
     },
     paginationPageSize: process.env.PAGINATION_PAGE_SIZE,
+
+    // Screenshot auto :
+    screenshotOnRunFailure: true,
+    screenshotsFolder: 'cypress/screenshots',
+
+    // Vidéo enregistrée
+    video: true,
+    videosFolder: 'cypress/videos',
 
     // Auth0
     auth0_domain: process.env.VITE_AUTH0_DOMAIN,

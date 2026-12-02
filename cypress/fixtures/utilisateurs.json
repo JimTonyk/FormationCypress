@@ -1,0 +1,20 @@
+{
+    "user": [
+        {
+            "id": "UserValide",
+            "firstName": "Carlo",
+            "lastName": "Santi",
+            "username": "csanti",
+            "password": "wereChecking",
+            "passwordConfirm": "wereChecking"
+        },
+        {
+            "id": "UserInvalide",
+            "firstName": "John",
+            "lastName": "Doe",
+            "username": "jdoe",
+            "password": "duhhh",
+            "passwordConfirm": "duh"
+        }
+    ]
+}
